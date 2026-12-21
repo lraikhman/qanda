@@ -252,6 +252,9 @@ body:has(dialog.qa-modal[open]) { overflow: hidden; }
 .login-brand { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 14px; }
 .login-brand img { display: block; height: 44px; width: auto; max-width: 160px; object-fit: contain; }
 .login-product { font-size: 30px; font-weight: 700; color: var(--qa-body-text); letter-spacing: -0.01em; }
+/* Logos are usually made for the dark header (the supplied one is all white), so on the light card they sit on the same navy the top bar uses. */
+:root[data-theme="light"] .signin .login-brand { background: var(--qa-hero-deep); padding: 12px 22px; border-radius: 12px; width: fit-content; margin: 0 auto 18px; }
+:root[data-theme="light"] .signin .login-product { color: var(--qa-white); }
 .login-tag { margin: 0 0 24px; color: var(--qa-muted); font-size: 15px; }
 .login-h1 { font-size: 22px; margin: 0 0 8px; }
 .signin #card .btn-gold { width: 100%; min-height: 52px; font-size: 16px; }
