@@ -1,0 +1,14 @@
+# These are the secrets the Deploy to Cloudflare button asks for. For local development, `npm run setup -- --local` makes .dev.vars for you.
+
+# Encrypts the Microsoft client secret, the SES key and the Turnstile key stored in the database. Use a long random string (32+ characters).
+# Generate one with:  openssl rand -base64 32
+# Keep a copy somewhere safe: if it is lost, the saved settings cannot be read and must be re-entered.
+ENCRYPTION_KEY=replace-with-a-long-random-string
+
+# Password for your first sign-in (the break-glass account), used once to create it. At least 16 letters or digits.
+# Generate one with:  openssl rand -hex 16
+# You register your authenticator app at that first sign-in. Afterwards you can delete this secret.
+INITIAL_BREAKGLASS_PASSWORD=replace-with-a-password-of-16-or-more-characters
+
+# Optional: the break-glass username (default break-glass).
+INITIAL_BREAKGLASS_USERNAME=break-glass

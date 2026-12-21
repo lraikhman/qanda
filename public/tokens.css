@@ -1,0 +1,70 @@
+/* The one place a colour is written. Every other stylesheet uses these names. (Navy/teal, dark by default; light mode by re-declaring the tokens.) */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/inter-latin.woff2') format('woff2-variations'), url('/fonts/inter-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 600 800; font-display: swap; src: url('/fonts/manrope-latin.woff2') format('woff2-variations'), url('/fonts/manrope-latin.woff2') format('woff2'); }
+
+:root {
+  --qa-hero: #004675;
+  --qa-hero-deep: #00304f;
+  --qa-body-bg: #071b2c;
+  --qa-panel-bg: #0f2c42;
+  --qa-body-text: #eaf1f7;
+  --qa-muted: #9fb4c7;
+  --qa-accent: #00a4bf;
+  --qa-accent-dark: #00c0ce;
+  --qa-gold: #e8b84b;
+  --qa-gold-dark: #cf9a2f;
+  --qa-border: rgba(255,255,255,0.12);
+  --qa-white: #ffffff;
+  --qa-light-panel-bg: #ffffff;
+  --qa-light-panel-text: #0e283a;
+  --qa-light-panel-hover-bg: #eef3f8;
+  --qa-light-panel-muted: #4a6073;
+  --qa-light-panel-line: #dde5ec;
+  --qa-glow-cyan: #67e8f9;
+  --qa-glow-teal: #0891b2;
+
+  --qa-field-text: #0e283a;
+  --qa-on-accent: #04222b;
+  --qa-accent-text: #7fd9ea;
+  --qa-warn-text: #e8b84b;
+  --qa-danger: #e2574c;
+  --qa-danger-text: #ff9c92;
+
+  --qa-fill-1: rgba(255,255,255,0.04);
+  --qa-fill-2: rgba(255,255,255,0.08);
+  --qa-fill-3: rgba(255,255,255,0.14);
+  --qa-fill-4: rgba(255,255,255,0.2);
+  --qa-outline-bg: rgba(255,255,255,0.12);
+  --qa-outline-bg-hover: rgba(255,255,255,0.2);
+  --qa-outline-border: rgba(255,255,255,0.4);
+  --qa-outline-text: #ffffff;
+
+  --qa-radius: 12px;
+  --qa-shadow: 0 2px 10px rgba(0,8,16,0.25);
+  --font-heading: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Light mode: re-declare tokens only. */
+:root[data-theme="light"] {
+  --qa-body-text: #0e283a; --qa-body-bg: #eef3f8; --qa-panel-bg: #ffffff;
+  --qa-border: rgba(14, 40, 58, 0.16); --qa-muted: #4a6073;
+  --qa-accent: #00718a; --qa-accent-dark: #005a6f;
+  --qa-accent-text: #00677d; --qa-on-accent: #ffffff;
+  --qa-warn-text: #7a5300; --qa-danger-text: #b3261e;
+  --qa-fill-1: rgba(14, 40, 58, 0.04); --qa-fill-2: rgba(14, 40, 58, 0.07);
+  --qa-fill-3: rgba(14, 40, 58, 0.1);  --qa-fill-4: rgba(14, 40, 58, 0.14);
+  --qa-outline-bg: rgba(14, 40, 58, 0.05); --qa-outline-bg-hover: rgba(14, 40, 58, 0.1);
+  --qa-outline-border: rgba(14, 40, 58, 0.35); --qa-outline-text: #0e283a;
+  --qa-shadow: 0 1px 2px rgba(14, 40, 58, 0.08), 0 4px 16px rgba(14, 40, 58, 0.08);
+}
+:root[data-theme="light"] body {
+  background-image:
+    radial-gradient(900px circle at 12% 0%, rgba(0, 164, 191, 0.1), transparent 60%),
+    radial-gradient(700px circle at 92% 12%, rgba(8, 145, 178, 0.08), transparent 55%);
+}
+/* Navy surfaces stay navy in both modes, so an outline button inside them keeps the dark-mode values. */
+.topbar, .qa-modal-head {
+  --qa-outline-bg: rgba(255, 255, 255, 0.12); --qa-outline-bg-hover: rgba(255, 255, 255, 0.2);
+  --qa-outline-border: rgba(255, 255, 255, 0.4); --qa-outline-text: #ffffff;
+}

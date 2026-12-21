@@ -1,0 +1,34 @@
+{
+  // Generic template. `npm run setup` keeps YOUR values (database id, custom domain) in private/wrangler.jsonc, which is git-ignored, and
+  // setup, deploy and migrate use that file automatically when it exists. The database is created and bound on first deploy.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "qanda",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Static UI in public/. The Worker answers every request first (security headers, session check on /admin, token links on /r/*)
+  // and hands static files on to ASSETS.
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none", "not_found_handling": "none" },
+
+  "d1_databases": [
+    { "binding": "DB", "database_name": "qanda", "migrations_dir": "migrations" }
+  ],
+
+  // Oceania: `npm run setup` creates the D1 database with the "oc" location hint, and this keeps the Worker near Sydney too, so
+  // its queries are short. Delete this line (or answer no in setup) to run Workers wherever the visitor is.
+  "placement": { "region": "aws:ap-southeast-2" },
+
+  // Custom domain: `npm run setup` asks for one and fills this in (the zone must be on the same Cloudflare account; Cloudflare makes the
+  // DNS record and certificate). With one set, setup also turns the workers.dev address off.
+  "routes": [],
+  "workers_dev": true,
+
+  // Daily: delete expired sessions and sign-in states.
+  "triggers": { "crons": ["17 3 * * *"] },
+
+  "observability": { "enabled": true }
+  // Secret (made by `npm run setup`, never in this file): ENCRYPTION_KEY.
+  // Read replication is a database setting, switched on by `npm run setup`; the code uses the D1 Sessions API (src/db.ts) either way.
+  // Everything else (Microsoft sign-in, SES, Turnstile, the people allowed in) is configured in the admin UI and kept in D1.
+}

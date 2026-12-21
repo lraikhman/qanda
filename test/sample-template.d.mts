@@ -1,0 +1,1 @@
+export function sampleTemplate(): { schema: 1; slug: string; title: string; description: string; responseHelp: string; outcomeLabel: string; footer: string; answerScale: { value: string; label: string }[]; sections: { id: string; title: string; kind: string; questions: { id: string; text: string }[]; columns?: string[] }[] };

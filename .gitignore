@@ -1,0 +1,10 @@
+node_modules
+.wrangler
+.dev.vars
+.setup.json
+public/vendor
+*:Zone.Identifier
+
+# Local only: never commit (private files and brand assets; private/wrangler.jsonc holds your own database id and domain)
+private/
+*.docx
